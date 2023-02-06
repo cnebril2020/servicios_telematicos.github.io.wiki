@@ -19,4 +19,6 @@ la cooki la recibes por un canal cifrado, ahora se almacenó y se envia en claro
 existen limites para las cookies --> 30 o 50 cookies del mismo dominio y como mucho ocupan 4KBytes (cada una). Se evitar problemas de seguridad de estabilidad de servicio.
 
 
+------------> fingerprinting: táctica del servidor para reconocerte cuando no quieres serlo
+
 
