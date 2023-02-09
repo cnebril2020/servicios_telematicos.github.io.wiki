@@ -14,7 +14,7 @@ Set-Cookie: de servidor a navegador y el navegador, casi siempre, tiene que obed
 
 Si el servidor envia una cookie "nombre=" (valor nulo) la norma dice que el navegador debe eliminar la cookie, aunque no siempre es así y hay que estar preparado desde el lado del servidor.
 
-la cooki la recibes por un canal cifrado, ahora se almacenó y se envia en claro al poner la url "http://xxxxxx.com" y yo quería que se mantuviese cifrada. Esto se puede solucionar añadiendo el campo: "Secure" --> significa, no me envies la cookie, excepto si el canal esta cifrado.
+la cookie la recibes por un canal cifrado, ahora se almacenó y se envia en claro al poner la url "http://xxxxxx.com" y yo quería que se mantuviese cifrada. Esto se puede solucionar añadiendo el campo: "Secure" --> significa, no me envies la cookie, excepto si el canal esta cifrado.
 
 existen limites para las cookies --> 30 o 50 cookies del mismo dominio y como mucho ocupan 4KBytes (cada una). Se evitar problemas de seguridad de estabilidad de servicio.
 
