@@ -21,4 +21,21 @@ existen limites para las cookies --> 30 o 50 cookies del mismo dominio y como mu
 
 ------------> fingerprinting: táctica del servidor para reconocerte cuando no quieres serlo
 
+----------------------------------
+el servidor tiene que identificar de alguna manera al cliente, hagamos la analogía en la vida real:
+- Vamos a imaginar que nos encontramos en una agencia de viajes y tenemos que atender a un hipotético cliente que viene a usar nuestros servicios. El cliente nos consulta sobre un destino al cual quiere viajar y nosotros le ofrecemos información pero...¿Que pasa si no se decide en la primera consulta? El objetivo de la agencia es recordar al cliente para relacionarlo con su antiguo destino, vale pero...¿Cómo lo hacemos? Nos imaginamos que, de forma análoga con el servidor, el agente no dispone de ningún tipo de memoria pero sí de una base de datos: un bloc de notas. De forma general nos encontramos con dos tipos de soluciones:
+
+1. No necesita información del cliente
+2. Necesita información del cliente
+
+(Solución tipo 1 --> no client info)
+La solución mas simple que podemos pensar es, por ejemplo, escribir en una hoja de papel los presupuestos del viaje con el destino deseado y entregárselo al cliente. Este se llevaría el papel a su casa y, en caso de volver, simplemente le entregaría el papel al agente para seguir gestionando el viaje. En esta solución el agente no tiene que recordar información de ningún tipo, ya que el cliente le facilita el trabajo.
+
+(Solución tipo 2 --> client info)
+Si no queremos usar el recurso anterior, necesariamente dependemos de algún tipo de información sobre el cliente para poder distinguir en un futuro con próximos usuarios. Aquí entra en juego el bloc de notas, aunque hay varias opciones sobre lo que apuntar:
+
+1. Pequeña descripción del cliente. 
+
+
+
 
