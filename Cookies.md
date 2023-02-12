@@ -31,7 +31,7 @@ Vamos a imaginar que nos encontramos en una agencia de viajes y tenemos que aten
 
 2. El servidor necesita información del cliente.
 
-###Solución tipo 1 --> no client info
+### Solución tipo 1 --> no client info
 La solución mas simple que podemos pensar es, por ejemplo, escribir en una hoja de papel el destino deseado y entregárselo al cliente. Este se llevaría el papel a su casa y, en caso de volver, simplemente le entregaría el papel al agente para seguir gestionando el viaje. En esta solución el agente no tiene que apuntar información de ningún tipo, ya que el cliente le facilita el trabajo.
 
 ### Solución tipo 2 --> client info
