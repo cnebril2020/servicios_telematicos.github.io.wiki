@@ -25,9 +25,13 @@ id --> numero suficientemente grande en relación a los usuarios y calculados de
 
 Para logearnos en google usamos varias cookies de identificación, tal y como hemos visto en el ejemplo de la agencia.
 
-Navegación privada --> usa una jarra de cookies diferente a la sesión normal.
+Navegación privada --> usa una jarra de cookies diferente a la sesión normal por lo tanto es como si fuese un navegador nuevo.
 
 EL servidor no discrimina entre sesiones --> da servicio mientras tengas la cookie de identificación, esto es lo mas importante, puedes hacer todo lo que un usario logeado. Es por esto que en algunos sitios para cambiar la contraseña te pide la antigua, por si te roban la cuenta que al menos no te echen de estas. Por eso en los bancos te piden contraseñas para todo, porque no se fia que no te hayan robado las cookies. Esto se llama transplante de cookies --> probar.
 
 Ejercicio: como el servidor discrimina entre los usuarios, es decir, como sabe si te han copiado la cookie.
+
+Para deslogear podemos pensar que, siemplemente hay que enviar una cookie de autentificación vacía para anular la sesión, pero esto no hay que hacerlo. Para hcer log-out no hace falta anular la cookie, lo importante es sacarlo de las de la tabla de sesiones activas.
+
+Ejercicio para el proximo día. Parecido al del anterior día pero con un servidor que nos dan. Mirar interacciones de Red y un poco de código fuente.
 
