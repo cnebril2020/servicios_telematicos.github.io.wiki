@@ -1,0 +1,1 @@
+activar siempre entorno virtual apra usar django --> source /django/st/bin/activate
