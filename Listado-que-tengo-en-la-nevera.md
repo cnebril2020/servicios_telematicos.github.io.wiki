@@ -19,6 +19,8 @@ REST:
 - Para definir la interfaz, vamos a tener que definir estos cuatro elementos: recurso, url (se construyen con recursos), métodos (aplicados sobre recursos) y representaciones (de recursos).
 - Cada recurso tiene una URL.
 <p align=center><a href='https://postimg.cc/m1ZFv3kZ' target='_blank'><img src='https://i.postimg.cc/zvKSR01h/Captura-de-pantalla-2023-03-11-a-las-20-50-34.png' border='0' alt='Captura-de-pantalla-2023-03-11-a-las-20-50-34'/></a></p>
+- Las representaciones de un recurso (el estado del recursos es el mismo) se gestionan con la cabecera "Accept: text/x-vcard" usando, en este caso, "x-vcard" para visualizar el mensaje (si el servidor esta capacitado para enviarlo en ese formato). Es muy común usar en la misma APPI al menos dos tipos de formatos, uno para "humanos" usando HTML y otro para "máquinas" usando otro tipo de lenguaje como XML o JSON.  
+- Las peticiones dependen únicamente de las propias peticiones, el servidor no obtiene ningún tipo de información externa, ya sea peticiones pasadas u otra cosa.
 
 
 
