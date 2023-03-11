@@ -22,18 +22,3 @@ REST:
 - Las representaciones de un recurso (el estado del recursos es el mismo) se gestionan con la cabecera "Accept: text/x-vcard" usando, en este caso, "x-vcard" para visualizar el mensaje (si el servidor esta capacitado para enviarlo en ese formato). Es muy común usar en la misma APPI al menos dos tipos de formatos, uno para "humanos" usando HTML y otro para "máquinas" usando otro tipo de lenguaje como XML o JSON.  
 - Las peticiones dependen únicamente de las propias peticiones, el servidor no obtiene ningún tipo de información externa, ya sea peticiones pasadas u otra cosa.
 
-EJERCICIO LISTA EN LA NEVERA:
-- El objetivo de la práctica es implementar la interfaz de una APPI siguiendo el modelo **REST**, donde se pretende elaborar una lista de los items que almacena en la nevera. Esta lista será interactiva para el usuario y tendrá estas funcionalidades: consultar la lista y añadir, modificar o borrar un item. Puede haber items con cantidad que sea igual a 0 para actualizar el valor en futuras compras, ya que se entiende que son productos frecuentes en tu compra. 
-
-| Recurso | Método | Descripción |
-| -- | -- | -- |
-| / | GET | Devuelve un HTML con todos los items y la cantidad correspondiente de cada uno. |
-| /{item} | GET | Devuelve la cantidad de ese "item" en concreto. |
-| /{item } | PUT | Añade o actualiza el "item" a la lista de la compra. El correspondiente valor del item se incluiría en el cuerpo. |
-| /{item} | DELETE | Borra el "item" de la lista. |
-
-
-Observamos que, siguiendo el modelo REST, usamos el método GET para consultar el estado de un recurso (en este caso la cantidad). Por otra parte, a la hora de usar POST, lo usamos 
-
-
-
