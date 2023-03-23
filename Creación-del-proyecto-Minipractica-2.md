@@ -3,7 +3,7 @@
 2. ```cd project```
 3. ```python3 manage.py startapp myfirstapp```
 4. Ejecución del servidor: ```python3 manage.py runserver```
-5. ``````
+5. Si usas Pycharm, elegir el python 3.9 como intérprete.
 6. ``````
 7. ``````
 8. ``````
