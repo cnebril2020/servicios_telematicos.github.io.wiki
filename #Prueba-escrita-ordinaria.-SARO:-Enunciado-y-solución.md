@@ -87,6 +87,23 @@ Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamie
 - Vide.os le responde:
      * HTTP 200 OK
      * [main.css]
+
+- El cliente pulsa en el video:
+     * (Petición a Vide.os)
+     * GET /main.css HTTP/1.1
+     * Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":"XXXXX", "Expiration-Date": "11-07-2024"
+
+- Vide.os le responde:
+     * HTTP 200 OK
+     * [vídeo]
+
+- Se realiza la mismas peticiones previas para cargar la página entera (main.css y la imagen de 1px z Trazad.or):
+     * (Petición a Trazad.or)
+     * GET /243.png HTTP/1.1 (imagen distinta -> enunciado)
+
+     * (Petición a Vide.os)
+     * GET /main.css HTTP/1.1
+     * Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":"XXXXX", "Expiration-Date": "11-07-2024"
 ```
 
 ## Trazad.or
