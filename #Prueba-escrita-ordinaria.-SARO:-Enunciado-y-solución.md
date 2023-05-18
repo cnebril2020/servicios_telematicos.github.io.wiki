@@ -11,7 +11,7 @@ __REST__
 
 | Recurso   | Método | Descripción                                     | Datos                                       |
 |-----------|--------|-------------------------------------------------|---------------------------------------------|
-| /         | GET    | Página principal con los 10 videos mas votados. |                                             |
+| /         | GET    | Página principal con los 10 videos mas votados. | (otra opción: /?format=xml)                 |
 | /         | POST   | Formulario para "publicar" un nuevo video.      | url="...(enlace Youtube)..."&username="..." |
 | /{vídeo}  | GET    | Página de cada vídeo.                           |                                             |
 | /{vídeo}  | POST   | Formulario para votar un vídeo.                 | username="..."                              |
@@ -30,7 +30,6 @@ urlpatterns = [
      path('/main.xml', views.display_xml, name='xml')
      path('<str:video>', views.display_video, name='video')
 ]
-
 ```
 
 ## models.py
@@ -42,33 +41,35 @@ class Video(models.Model):
      username = models.ForeignKey('User')
 
 class Vote(models.Model):
+     video = models.ForeignKey('Video')
      username = models.ForeignKey('User')
+     date = models.DateTimeField()
 
 class User(models.Model):
+     id = models.CharField(max_length=64)
      username = models.CharField(max_length=64)
-
 ```
 
 ## Cookies 
 
-En este caso la gestión de usuarios únicos mediante cookies se puede hacer, es más, diría que es necesario. El enunciado menciona que se permite los nombres de usuarios repetidos, por lo tanto, si queremos que haya una verdadera distinción entre estas dos personas, hay que usar cookies de sesión. Aprovechando el uso de las cookies, podríamos añadir la gestión del nombre de usuario también. El aspecto de la cookie sería algo así:
+La gestión de nombres mediante cookies, en efecto, si que se podría hacer, aunque no se solucionaria el problema que conlleva que dos o mas usuarios tengan el mismo nombre, en cuyo caso, solo podrá votar el primero de ellos. En ese caso se podía usar una cookie de sesión para poder identificar a cada persona, aunque no es el caso que nos preguntan. Para simplemente guardan el nombre de usuario en la cookie habría que enviar un "Set-Cookie" parecido a esto:
 
-- Cookie: "Id": "...(combinación alfanumérica aleatoria de X dígitos)...", "Username":XXXXX, "Expiration-Date": "...(fecha X)..."
+- Set-Cookie: "Username":XXXXX, "Expiration-Date": "...(fecha X)..."
 
-Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamiento estable y no preocuparnos por si el usuario cierra el navegador.
+Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamiento estable y no preocuparnos por si el usuario cierra el navegador. Al guardar de esta forma el nombre de usuario, significa que puedes cambiar tu nombre modificando las cookies en tu navegador.
 
 ## Interacciones HTTP
 
-- Escenario de partida: página principal y el cliente envía el formulario con la url de un vídeo, sin nombre de usuario.
+- Escenario de partida: página principal y el cliente envía el formulario con la url de un vídeo, sin nombre de usuario, es decir, lo envío antes.
 
 ```
 - Cliente envía el formulario:
      * POST /213 HTTP/1.1
+     * Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":"XXXXX", "Expiration-Date": "11-07-2024"
      * url="..."
 
 - Vide.os le responde:
      * HTTP 200 OK
-     * Set-Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":" ", "Expiration-Date": "11-07-2024"
      * [página principal + vídeo de usuario]
 
 - El cliente necesita cargar los recursos de la página, por lo tanto hace 2 peticiones:
@@ -77,7 +78,7 @@ Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamie
 
      * (Petición a Vide.os)
      * GET /main.css HTTP/1.1
-     * Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":" ", "Expiration-Date": "11-07-2024"
+     * Cookie: "Id": "xb4RxVJYMYmHKJT", "Username":"XXXXX", "Expiration-Date": "11-07-2024"
 
 - Trazador le responde:
      * HTTP 200 OK
@@ -86,7 +87,6 @@ Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamie
 - Vide.os le responde:
      * HTTP 200 OK
      * [main.css]
-
 ```
 
 ## Trazad.or
