@@ -108,7 +108,7 @@ Se le asigna una "Expiration-Date" a la cookie para que se guarde en almacenamie
 
 ## Trazad.or
 
-El servidor "Trazad.or" , que previamente ha llegado un acuerdo con "Vide.os", aloja una imagen en todas las páginas de "Vide.os" esto le permite saber cada vez que alguien visita cualquier página de este servicio web. Para explicarlo mejor vamos a describirlo con las interacciones HTTP, centrándonos solo en el servidor "Trazad.or".
+El servidor "Trazad.or" , que previamente ha llegado un acuerdo con "Vide.os", aloja imágenes distintas en todas las páginas de "Vide.os" esto le permite saber cada vez que alguien visita cualquier página de este servicio web. Para explicarlo mejor vamos a describirlo con las interacciones HTTP, centrándonos solo en el servidor "Trazad.or".
 
 - Escenario: el cliente se encuentra en la página principal y le gustaría acceder a la página del primer vídeo mas votado de Vide.os.
 
