@@ -9,15 +9,14 @@
 
 __REST__
 
-| Recurso   | Método | Descripción                                                                    | Datos                                              |
-|-----------|--------|--------------------------------------------------------------------------------|----------------------------------------------------|
-| /         | GET    | Página principal con los 10 videos mas votados.                                | listado de vídeos. |
-| /         | POST   | Formulario para "publicar" un nuevo video.                                     | url="...(enlace Youtube)..."&username="..."        |
-| /         | POST   | Formulario para elegir un nombre (en caso de no haberlo elegido previamente).  | username="..."                                     |
-| /         | POST   | Formulario para votar un vídeo.                                                |                                                    |
-| /{vídeo}  | GET    | Página de cada vídeo.                                                          |                                                    |
-| /{vídeo}  | POST   | Formulario para elegir un nombre (en caso de no haberlo elegido previamente).  |                                                    |
-| /main.css | GET    | Documento CSS.                                                                 |                                                    |
+| Recurso   | Método | Descripción                                     | Datos                                       |
+|-----------|--------|-------------------------------------------------|---------------------------------------------|
+| /         | GET    | Página principal con los 10 videos mas votados. |                                             |
+| /         | POST   | Formulario para "publicar" un nuevo video.      | url="...(enlace Youtube)..."&username="..." |
+| /{vídeo}  | GET    | Página de cada vídeo.                           |                                             |
+| /{vídeo}  | POST   | Formulario para votar un vídeo.                 | username="..."                              |
+| /main.xml | GET    | Documento XML.                                  |                                             |
+| /main.css | GET    | Documento CSS.                                  |                                             |
 
 __urls.py__
 
@@ -27,7 +26,8 @@ from . import views
 
 urlpatterns = [
      path('', views.homepage, name='homepage')
-     path('', views.display_css, name='css')
+     path('/main.css', views.display_css, name='css')
+     path('/main.xml', views.display_xml, name='xml')
      path('<str:video>', views.display_video, name='video')
 ]
 
