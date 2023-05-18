@@ -120,9 +120,9 @@ Petición del cliente:
 "author": "r7JdSJUEziM2NcQ"
 "titulo": "La noticia mas importante",
 "url": “https://notici.as/noticia-importante”,
-"comentarios": [("author": "7BMA9S6r4HTrfbk", "content": “Qué interesante”, "news_item": "La noticia mas importante", "date": "22-06-2023"),
-                ("author": "6n6p7Xhqhq92GhV", "content": “Pues a mi no me lo parece”, "news_item": "La noticia mas importante", "date": "22- 
-                 06-2023")
+"comentarios": [{"author": "7BMA9S6r4HTrfbk", "content": “Qué interesante”, "news_item": "La noticia mas importante", "date": "22-06-2023"},
+                {"author": "6n6p7Xhqhq92GhV", "content": “Pues a mi no me lo parece”, "news_item": "La noticia mas importante", "date": "22- 
+                 06-2023"}
 "date": "22-06-2023"
 }
 ```
