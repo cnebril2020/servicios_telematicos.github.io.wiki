@@ -39,15 +39,15 @@ urlpatterns = [
 
 ```
 class NewsItem(models.Model):
-     author = models.ForeignKey(User)
+     author = models.ForeignKey('User')
      title = models.CharField(max_length=64)
      url = models.CharField(max_length=64)
      date = models.DateTimeField()
 
 class Comment(models.Model):
-     author = models.ForeignKey(User)
+     author = models.ForeignKey('User')
      content = models.TextField()
-     news_item = models.ForeignKey(NewsItem)
+     news_item = models.ForeignKey('NewsItem')
      date = models.DateTimeField()
 
 class User(models.Model):
