@@ -81,6 +81,7 @@ Respuesta del servidor con la cookie:
 
 ## JSON
 
+```
 {
 "author": "r7JdSJUEziM2NcQ"
 "titulo": "La noticia mas importante",
@@ -90,7 +91,7 @@ Respuesta del servidor con la cookie:
                  06-2023")
 "date": "22-06-2023"
 }
-
+```
 
 
 
