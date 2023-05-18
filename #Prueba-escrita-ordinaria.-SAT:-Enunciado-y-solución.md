@@ -70,14 +70,46 @@ Definimos una "Expiration-date" concreta ya que, sin ella, la cookie no se guard
 - Extra: se da por hecho que nunca ha tenido interacción previa con los formularios anteriormente. Cachés no funcionan.
 
 ```
-Envío de formulario al servidor:
-- HTTP / POST titulo="..."&url="..."
+Petición del cliente:
 
+- Envío de formulario al servidor:
+     * POST /534 HTTP/1.1
+     * ...
+     * comentario="..."
 
-Respuesta del servidor con la cookie:
-- Set-Cookie: Id="...(combinación alfanumérica de X dígitos)...", "Expiration-date"="...(fecha X)..."
+- Respuesta del servidor con la cookie:
+     * HTTP/1.1 200 OK 
+     * Set-Cookie: Id="...(combinación alfanumérica de X dígitos)...", "Expiration-date"="...(fecha X)..."
+     * [Página de la noticia con el comentario]
 
+- Para completar la página, el cliente debe pedir la imagen de 1px de Trazad.or y el documento css (Comentam.os):
+     * (Petición Trazad.or)
+     * GET /1px_img.png HTTP/1.1
 
+     * (Petición Comentam.os)
+     * GET /main.css HTTP/1.1
+     * Cookie: Id="...(combinación alfanumérica de X dígitos)...", "Expiration-date"="...(fecha X)..."
+
+- Respuesta de Trazad.or:
+     * HTTP/1.1 200 OK 
+     * [Imagen de 1px]
+
+- Respuesta de Comentam.os:
+     * HTTP/1.1 200 OK 
+     * [documento css]
+
+- Nuevo comentario por parte del mismo usuario:
+     * POST /534 HTTP/1.1
+     * ...
+     * comentario="..."
+
+- Respuesta de Comentam.os:
+     * HTTP/1.1 403 Forbidden
+     * [página de la noticia + comentario + error]
+
+- El cliente, para completar la página, vuelve a realizar las mismas peticiones previas añadiendo el error correspondiente:
+     * (petición imagen Trazad.or)
+     * (petición css Comentam.os)
 
 ```
 
