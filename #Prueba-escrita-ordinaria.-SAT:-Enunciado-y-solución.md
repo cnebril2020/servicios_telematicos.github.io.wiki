@@ -30,7 +30,7 @@ from . import views
 urlpatterns = [
      path('', views.homepage),
      path('main.css', views.display_css),
-     path('<str:news_item>', views.displa_news),
+     path('<str:news_item>', views.display_news),
      path('<str:news_item>.json', views.display_json)
 ]
 ```
