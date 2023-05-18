@@ -11,7 +11,7 @@ __REST__
 
 | Recurso   | Método | Descripción                                                                    | Datos                                              |
 |-----------|--------|--------------------------------------------------------------------------------|----------------------------------------------------|
-| /         | GET    | Página principal con los 10 videos mas votados.                                | ?format=xml : documento XML del listado de vídeos. |
+| /         | GET    | Página principal con los 10 videos mas votados.                                | listado de vídeos. |
 | /         | POST   | Formulario para "publicar" un nuevo video.                                     | url="...(enlace Youtube)..."&username="..."        |
 | /         | POST   | Formulario para elegir un nombre (en caso de no haberlo elegido previamente).  | username="..."                                     |
 | /         | POST   | Formulario para votar un vídeo.                                                |                                                    |
