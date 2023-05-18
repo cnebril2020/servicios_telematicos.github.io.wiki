@@ -60,6 +60,8 @@ Ya que la página principal del sitio esta disponible para todo el mundo, no nec
 
 - Id="...(combinación alfanumérica de X dígitos)...", "Expiration-date"="...(fecha X)..."
 
+El "Id" sera el campo "id" definido en la clase "User" en models.py
+
 Definimos una "Expiration-date" concreta ya que, sin ella, la cookie no se guardaría en almacenamiento estable, haciendo imposible la tarea de distinguir a un usuario ya que, si este cierre su navegador, esta cookie desaparecerá.
 
 ## Interacciones HTTP
